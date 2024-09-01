@@ -13,9 +13,9 @@
     "types"
   ],
   "scripts": {
-    "build": "npm run build:css && npm run build:js",
-    "build:css": "postcss src/index.css -o dist/cropper.css --no-map",
-    "build:js": "rollup -c",
+    "build": "node init && npm run build:css && npm run build:js",
+    "build:css": "node init && postcss src/index.css -o dist/cropper.css --no-map",
+    "build:js": "node init && rollup -c",
     "clean": "del-cli dist",
     "compress": "npm run compress:css && npm run compress:js",
     "compress:css": "postcss dist/cropper.css -u cssnano -o dist/cropper.min.css --no-map",
@@ -26,7 +26,7 @@
     "lint:js": "eslint . --fix",
     "prepare": "husky install",
     "release": "npm run clean && npm run lint && npm run build && npm run compress && npm run copy && npm test",
-    "start": "npm-run-all --parallel watch:*",
+    "start": "node init && npm-run-all --parallel watch:*",
     "test": "karma start",
     "test:coverage": "cat coverage/lcov.info | codecov",
     "watch:css": "postcss src/index.css -o docs/css/cropper.css -m -w",
